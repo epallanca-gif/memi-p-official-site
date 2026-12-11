@@ -1,6 +1,50 @@
 import { getStore } from "@netlify/blobs";
 const CHUNK_SIZE = 2097152;
 const CHUNK_HASHES = {
+  "all-i-want-for-christmas-is-you.wav": [
+    "61529db6b0e560144d993b88218689df45185255b9a466b8a36d9fa82a5f45c9",
+    "2303b72f2d994f5bb0f9b571368adb6bf6dbbe67debd72dc0ebdbc4c3dfda493",
+    "092faf3d599977067d034770d04969c74084478d12983aa0a1cef62a5515e462",
+    "970997f315a6e774ad92eb42e46fe204aa96c7d55985d4a97dd8dba8fcde2766",
+    "8a249dc599cb99da64f865f83c77eb6c8c1a84b5eb95a59e83f6ef05ef5048b4",
+    "843433f299914bf5b0dc8c04b6d5ff0e9bf4e8bd2b6911a5699af983baf8a40c",
+    "2fb971d76e6841e403fb5f64b1195b0fb68781a6af754ff4d6eb5abae9ecc5e1",
+    "6d1475c712b4850f67b03345e40b3f8c06d4d16e09c79969bfa07845b554d44b",
+    "808321f41506c3cd4cf28e6555c2fa9ac864eddb5b288fde8d9b657c646d467c",
+    "efe3275955becb39bf8f804913a3a74e7c3841d7bd4fc07a1086a26244051e23",
+    "591a37ce0a578961beec73ef12ecc75e2eb4a6ab0d0deb90e22aaf599e82426f",
+    "c7a996e82251a28a51ea543e96220aaa5b7c22c35dffadd182b40f194f16742c",
+    "8b08042cb31b6989a7c684410cceb8a445024d68f6751b9181f429b75ddb1519",
+    "39b2d57520cdc67b90e894950fa122aad0283b8246245deb84a2822e75f3f08a",
+    "4df8c97d1b96066ec43d225497cec75a3c5729903fe53b64c539ffc7c5ffe3f6",
+    "d3d8628fa74a2537846b97bdf8577c4d4800982930ea10aa300d7bf332d8a421",
+    "681066d4260d52b1ca4591e1409fe2990f987a4867f968c3e816db9d9a1502b0",
+    "b59a817d8a244ad179faa2c3b426d4448ea7b9217d99031ce1102107291bd643",
+    "b50b368896a8ab5f78247accbe781f003b7748733045f6386f3f00f1c0e736bc",
+    "ff302587c541526dfdaecb1a3307e3c29f220ce2b9b93b21d47c98d7713d1e15",
+    "270a3a023d1dfa5afe97c451070740a08f48eafe2be7ea491a7f9f408e733d9f",
+    "eefd2fadeae8a7bc709cc59cc4a8c0cbfeb33e9b36228891e793a639b5c29ef1",
+    "34efa19a66abfecd32cf073e1a4844e0809fa93f827c121e93554d37ca71badf",
+    "40f6c4fcce5edb2be379a025a54eaaa41a049dd0a2425d4c275285d8c69589df",
+    "b11045e34c184c8aac30f10c39d5c41cd430b715ad8c38b9956a176f2319da84",
+    "1c371a5da9f0d4a7a00e0471b7693780def820dacc55bfdcc04f8f7a3faf72b2",
+    "c16e1334df7aee00b6cc2e74f827923393c5f502c0d615386a358b7c8fad7bef",
+    "98590048ffaeecb76c747837ed0983939c7e3d98d272344eca0c612f575854c7",
+    "0025ade6739738a8a4f844d119a40825f206bdb0ca6cd918f717a160e66f9f86",
+    "42ed43592ef2481695ac072c45dbd5bc3c89bc9c9620a21d670100f6f4d84a01",
+    "2451d2f9155913e295fbba6b5c8cc5fd2695e02f49897fb715ee9a8186899cd1",
+    "cb1b8fe2435110bc07a5778b51954e6b7d468ad0716f39e75f2f877decbb671e",
+    "72c85a59ccb649b21547211b44448e2186289e3eebb706f27f133ed8abd4d030",
+    "53f3fceb384b83293842d39d9fe40fcdb9cd509797e610a4bc6c9fd8d325310f",
+    "f8d3031a59666b54c92340113808ca4fb283d298e4ae55eefb4ad5d53b7548ab",
+    "ba40c4b4a207c5a10e72cdbba349777111b5de17750968b3507cb11332e8f37e",
+    "b29d72c78c45fce2aadde058a10487af354ad30a1e88f29c7cf802399cd29458",
+    "03277b3f7f8e56ea6e99d7676abfc904a0d2050e18979a9083ca020143f9a08e",
+    "9bfe2c021fc361ccee5922ddfc4c08e2f602782f2e391e48d148e66708214386",
+    "e97241e53100ab4ba35a3070ac3332bee8cb39c6a45d5048f422d49e6a1d4621",
+    "065e4fa1ce4eb721a71d54b1e372ec4bab2a40523c0fe7f0b30fadbffdf7d43d",
+    "9ee621acd6b5c63a478255e085cc5c44f31259606809c922e1cfd9e1823f730f"
+],
   "the-light.wav": [
     "59a552dc6e0547371a87cd936ae732bfe3739927a484f80cb6dc37d8ee0d3d62",
     "eeab65fc163e46e44c646e58fb43d652db4c2b36574b8f61215c296aeae58d4a",
@@ -162,6 +206,7 @@ const CHUNK_HASHES = {
 
 const COOKIE_NAME = "memi_download_access";
 const TRACKS = [
+  {"key": "all-i-want-for-christmas-is-you.wav", "filename": "MEMI P - All I Want For Christmas Is You (Unreleased Mix).wav", "size": 87861270, "hash": "16df41bce713597ad93037afa4e7c769c50950a8be23363522437c3e76322334"},
   { key: "the-light.wav", filename: "MEMI P - The Light.wav", size: 54030318, hash: "3cfd74d608749cc8337cc2b9569f4bd13f2a6ba2dc33084bf3f8ad86cd6216ca" },
   { key: "higher.wav", filename: "MEMI P - Higher.wav", size: 101277234, hash: "6f2015d9fc536ff7089db6ed27fad355afb7d4ab6e27613d189b05cab595d6f3" },
   { key: "boogies-in-my-soul.wav", filename: "MEMI P - Boogie's in My Soul (Extended Mix).wav", size: 73953072, hash: "0f04921dc975bf854530c049a0081e655f131aecc58bfe83b12fa68959c3e80b" },
@@ -286,7 +331,7 @@ export default async (request, context) => {
       const form = await request.formData();
       const file = form.get("track");
       const selected = TRACKS.find(item => item.size === file?.size);
-      if (!selected) return privateResponse("Select one of the four original WAV files.", 400);
+      if (!selected) return privateResponse("Select one of the original WAV files.", 400);
       const bytes = await file.arrayBuffer();
       const hash = [...new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))].map(b => b.toString(16).padStart(2, "0")).join("");
       if (hash !== selected.hash) return privateResponse("The file does not match the original WAV.", 400);
@@ -302,7 +347,7 @@ export default async (request, context) => {
     form.addEventListener('submit', async event => {
       event.preventDefault();
       const file = form.elements.track.files[0], track = tracks.find(t => t.size === file?.size);
-      if (!track) { status.textContent = 'Select one of the four original WAV files.'; return; }
+      if (!track) { status.textContent = 'Select one of the original WAV files.'; return; }
       const button = form.querySelector('button'); button.disabled = true;
       try {
         const count = Math.ceil(file.size / ${CHUNK_SIZE});
