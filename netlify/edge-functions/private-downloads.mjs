@@ -1,50 +1,51 @@
 import { getStore } from "@netlify/blobs";
+const uploadKey = track => track.key === "all-i-want-for-christmas-is-you.wav" ? track.key + "-" + track.hash : track.key;
 const CHUNK_SIZE = 2097152;
 const CHUNK_HASHES = {
   "all-i-want-for-christmas-is-you.wav": [
-    "61529db6b0e560144d993b88218689df45185255b9a466b8a36d9fa82a5f45c9",
-    "2303b72f2d994f5bb0f9b571368adb6bf6dbbe67debd72dc0ebdbc4c3dfda493",
-    "092faf3d599977067d034770d04969c74084478d12983aa0a1cef62a5515e462",
-    "970997f315a6e774ad92eb42e46fe204aa96c7d55985d4a97dd8dba8fcde2766",
-    "8a249dc599cb99da64f865f83c77eb6c8c1a84b5eb95a59e83f6ef05ef5048b4",
-    "843433f299914bf5b0dc8c04b6d5ff0e9bf4e8bd2b6911a5699af983baf8a40c",
-    "2fb971d76e6841e403fb5f64b1195b0fb68781a6af754ff4d6eb5abae9ecc5e1",
-    "6d1475c712b4850f67b03345e40b3f8c06d4d16e09c79969bfa07845b554d44b",
-    "808321f41506c3cd4cf28e6555c2fa9ac864eddb5b288fde8d9b657c646d467c",
-    "efe3275955becb39bf8f804913a3a74e7c3841d7bd4fc07a1086a26244051e23",
-    "591a37ce0a578961beec73ef12ecc75e2eb4a6ab0d0deb90e22aaf599e82426f",
-    "c7a996e82251a28a51ea543e96220aaa5b7c22c35dffadd182b40f194f16742c",
-    "8b08042cb31b6989a7c684410cceb8a445024d68f6751b9181f429b75ddb1519",
-    "39b2d57520cdc67b90e894950fa122aad0283b8246245deb84a2822e75f3f08a",
-    "4df8c97d1b96066ec43d225497cec75a3c5729903fe53b64c539ffc7c5ffe3f6",
-    "d3d8628fa74a2537846b97bdf8577c4d4800982930ea10aa300d7bf332d8a421",
-    "681066d4260d52b1ca4591e1409fe2990f987a4867f968c3e816db9d9a1502b0",
-    "b59a817d8a244ad179faa2c3b426d4448ea7b9217d99031ce1102107291bd643",
-    "b50b368896a8ab5f78247accbe781f003b7748733045f6386f3f00f1c0e736bc",
-    "ff302587c541526dfdaecb1a3307e3c29f220ce2b9b93b21d47c98d7713d1e15",
-    "270a3a023d1dfa5afe97c451070740a08f48eafe2be7ea491a7f9f408e733d9f",
-    "eefd2fadeae8a7bc709cc59cc4a8c0cbfeb33e9b36228891e793a639b5c29ef1",
-    "34efa19a66abfecd32cf073e1a4844e0809fa93f827c121e93554d37ca71badf",
-    "40f6c4fcce5edb2be379a025a54eaaa41a049dd0a2425d4c275285d8c69589df",
-    "b11045e34c184c8aac30f10c39d5c41cd430b715ad8c38b9956a176f2319da84",
-    "1c371a5da9f0d4a7a00e0471b7693780def820dacc55bfdcc04f8f7a3faf72b2",
-    "c16e1334df7aee00b6cc2e74f827923393c5f502c0d615386a358b7c8fad7bef",
-    "98590048ffaeecb76c747837ed0983939c7e3d98d272344eca0c612f575854c7",
-    "0025ade6739738a8a4f844d119a40825f206bdb0ca6cd918f717a160e66f9f86",
-    "42ed43592ef2481695ac072c45dbd5bc3c89bc9c9620a21d670100f6f4d84a01",
-    "2451d2f9155913e295fbba6b5c8cc5fd2695e02f49897fb715ee9a8186899cd1",
-    "cb1b8fe2435110bc07a5778b51954e6b7d468ad0716f39e75f2f877decbb671e",
-    "72c85a59ccb649b21547211b44448e2186289e3eebb706f27f133ed8abd4d030",
-    "53f3fceb384b83293842d39d9fe40fcdb9cd509797e610a4bc6c9fd8d325310f",
-    "f8d3031a59666b54c92340113808ca4fb283d298e4ae55eefb4ad5d53b7548ab",
-    "ba40c4b4a207c5a10e72cdbba349777111b5de17750968b3507cb11332e8f37e",
-    "b29d72c78c45fce2aadde058a10487af354ad30a1e88f29c7cf802399cd29458",
-    "03277b3f7f8e56ea6e99d7676abfc904a0d2050e18979a9083ca020143f9a08e",
-    "9bfe2c021fc361ccee5922ddfc4c08e2f602782f2e391e48d148e66708214386",
-    "e97241e53100ab4ba35a3070ac3332bee8cb39c6a45d5048f422d49e6a1d4621",
-    "065e4fa1ce4eb721a71d54b1e372ec4bab2a40523c0fe7f0b30fadbffdf7d43d",
-    "9ee621acd6b5c63a478255e085cc5c44f31259606809c922e1cfd9e1823f730f"
-],
+    "069303739346ba15944eadf46b1bea3976c363fd991a8a65821ea7699ece4971",
+    "0eaa206bfd648e9f17d14027ebf8d25e37c90fa1ba52ab036a1fdcffbd80a5be",
+    "315f1a4ddcee01f474f4b63ea06ac0b8ce38ecdfb2ce90589e24fe441dfbd4dd",
+    "85608582990c976d41e12b91edf6e4a0c78799041176e9ef32f25ae4709244d8",
+    "c1e523897cc6204adacdfe038cd9b8e073a8a0284b871653405c11b2b476df70",
+    "02ebdb9c38b7098ccf99ba177754b7c4f93bcd811bdc286d7032aa9d3b54195c",
+    "85894167d4c90b1f473478202699b9e8518c13fcc1b4ae7d9129ecb97a4473e9",
+    "3b43dbc0d4a12f279a75a4f4579ed1a42eb7a33d35f3588075187d53f4871f6f",
+    "45a344bf0505380f95da5f60e3769b9e319768424efeb515e899f4ec5e8b0edb",
+    "e47f7643c693728da40d69ba41ac7ed89ce45ee327f86f9db0c7a040cf59988b",
+    "4508c2749b5e95de39c8217ddcea675674da7e158c00d221d454e161d9f21af5",
+    "5037edef4086eb5dbb5bded50433c02ad1fc3a76f014e28462f4f487c08f8e28",
+    "90090757c3bba3110493c30be797708ab6135f51c6a163c9a6ef157548679046",
+    "6e19ff2ea5653530bb16b67e786197a41f0d1113483b6ce5f6cfcfe9afa6bd21",
+    "df7ba404cd5765e469e7060cd2731a61665c2eb0f2d720d469eb1678fa4fcb41",
+    "baea80c859847c24dc7d922bc62778d855b1620068f737df0424c4f9490df99d",
+    "2aa9ff7755e7ec4a812493851786d10eb552cb8d6fd3a672b1c5eb190c9fc07c",
+    "ffd08603e6bbb781d3043e4e9bd788a3bb39da23d1d8c906f2d7727364ecad12",
+    "e7e71aad00c02580e150ba278b45c8788ad00d90145908f92c593d1585b82005",
+    "224ded880d6c33afad25f071d54ea9021db7647c7f78ff723a2d37c3fe090d07",
+    "0cbd10942c2d811dd906d33fad77f7636eaacec5ad3fb2bc61753536a2d0ee14",
+    "fd8fadbf7ec7f680d49de0680898b748905a95ddb07a65f72e9358b4d3d53238",
+    "3cd67d260f21644e7823b5241ed67e9218713d7276506ad2195e29caa44657b9",
+    "9f8117930e9502ff41c2013e7736dbce198a865d2623676bed022aead55d6494",
+    "6918bf1cc1dcad357cf56a9d426f99612be1930899c43bd4dcb8afdd02e57bff",
+    "2fc96062501101f4b1f96dc61f3b73ed929bc3e6d6a76289f11b6d42af2159bb",
+    "42ca52adabfc04bc85c36d0226a4dc653ad99ee9059a80bf9b3bdc1416bdb767",
+    "958c67cedec4958fdf41fb906a7f92e5dfc41e6694064fb43995dda632d7f6c9",
+    "a56faca5411c458e0978b1f8c8074eb40bee74dd5eac4d73860c492af97c571e",
+    "a59fa326a97c83210cc9726dec87bfc2c024a75fab3378b38adec423023c16ee",
+    "e7dc2a9af82fcd8264f8fb2953cd5021c3ed7a51f8e67680e539a2fd4876275a",
+    "36b7bdca0aecf713471cf3a4c229b299f4903ce5433392f23e1653cf8079d06c",
+    "9cc739575da71c31a1de09236ee011d44b2b08759b5f04f1a54d4a759566e451",
+    "5b68fa3c781455121181722689f4b34af1b993f88d6af01cfb547d217a34b61e",
+    "4e279783ef225e5ad7b23cd54e3e55b65198ddb7d5d4c1e9b5fba546082b6f17",
+    "ca6235718ef145a721356c72b86c4f2bcab702ab5bbb554acdf2ce3ae1e246b6",
+    "cfae42e0c8a36d0f464b47cd6c9d5c644d19aca3fe7c0e7ea275add52fbff791",
+    "ed270c968619ab387623093cba0d2fd50412c40f32bd9079a0dc1fcc6d656343",
+    "85397fef5afffe2ae0e6b70fcade17081c3bf184455baab7a1c21b8452ed517d",
+    "153c4f4c2a717cf413946659c5ffede1d958638c3e0fe14235416735d40a2c89",
+    "3906aa48cff09c17bf336acbba89ad69374303fe6e1c040d1bab4d463c416cc9",
+    "0fce4e9aa4a0feef94f07682b567b091570f91aab31e05f0fdd4d461bfde7890"
+  ],
   "the-light.wav": [
     "59a552dc6e0547371a87cd936ae732bfe3739927a484f80cb6dc37d8ee0d3d62",
     "eeab65fc163e46e44c646e58fb43d652db4c2b36574b8f61215c296aeae58d4a",
@@ -206,7 +207,7 @@ const CHUNK_HASHES = {
 
 const COOKIE_NAME = "memi_download_access";
 const TRACKS = [
-  {"key": "all-i-want-for-christmas-is-you.wav", "filename": "MEMI P - All I Want For Christmas Is You (Unreleased Mix).wav", "size": 87861270, "hash": "16df41bce713597ad93037afa4e7c769c50950a8be23363522437c3e76322334"},
+  {"key": "all-i-want-for-christmas-is-you.wav", "filename": "MEMI P - All I Want For Christmas Is You (Unreleased Mix i).wav", "size": 87861270, "hash": "dcb103f5693bd6b8c34f0a0ee21d7695dd24626f7bcc3716deb02365547a3a0a"},
   { key: "the-light.wav", filename: "MEMI P - The Light.wav", size: 54030318, hash: "3cfd74d608749cc8337cc2b9569f4bd13f2a6ba2dc33084bf3f8ad86cd6216ca" },
   { key: "higher.wav", filename: "MEMI P - Higher.wav", size: 101277234, hash: "6f2015d9fc536ff7089db6ed27fad355afb7d4ab6e27613d189b05cab595d6f3" },
   { key: "boogies-in-my-soul.wav", filename: "MEMI P - Boogie's in My Soul (Extended Mix).wav", size: 73953072, hash: "0f04921dc975bf854530c049a0081e655f131aecc58bfe83b12fa68959c3e80b" },
@@ -280,13 +281,14 @@ export default async (request, context) => {
     const store = getStore({ name: "private-music", consistency: "strong" });
     const ready = await store.get(`${track.key}.ready`, { type: "json" });
     let data;
-    if (ready?.hash === track.hash) {
+    if (ready?.hash === track.hash || (uploadKey(track) !== track.key && ready?.hash === "16df41bce713597ad93037afa4e7c769c50950a8be23363522437c3e76322334")) {
+      const partKey = ready.hash === track.hash ? uploadKey(track) : track.key;
       let index = 0;
       data = new ReadableStream({
         async pull(controller) {
           try {
             if (index === CHUNK_HASHES[track.key].length) { controller.close(); return; }
-            const part = await store.get(`wav-parts/${track.key}/${index++}`, { type: "arrayBuffer" });
+            const part = await store.get(`wav-parts/${partKey}/${index++}`, { type: "arrayBuffer" });
             if (!part) throw new Error("Missing WAV part");
             controller.enqueue(new Uint8Array(part));
           } catch (error) { controller.error(error); }
@@ -297,7 +299,7 @@ export default async (request, context) => {
     }
     if (!data) return privateResponse("This track will be available shortly.", 503);
     const response = privateResponse(request.method === "HEAD" ? null : data, 200, "audio/wav");
-    response.headers.set("Content-Disposition", `attachment; filename="${track.filename}"`);
+    response.headers.set("Content-Disposition", `attachment; filename="${ready?.hash !== track.hash && uploadKey(track) !== track.key ? track.filename.replace("Mix i)", "Mix)") : track.filename}"`);
     response.headers.set("Content-Length", String(track.size));
     return response;
   }
@@ -311,7 +313,7 @@ export default async (request, context) => {
     if (bytes.byteLength !== expectedSize) return privateResponse("Invalid part size", 400);
     const hash = [...new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))].map(b => b.toString(16).padStart(2, "0")).join("");
     if (hash !== CHUNK_HASHES[selected.key][index]) return privateResponse("Invalid WAV content", 400);
-    await getStore({ name: "private-music", consistency: "strong" }).set(`wav-parts/${selected.key}/${index}`, bytes);
+    await getStore({ name: "private-music", consistency: "strong" }).set(`wav-parts/${uploadKey(selected)}/${index}`, bytes);
     return privateResponse("Part saved", 200, "text/plain");
   }
 
@@ -319,7 +321,7 @@ export default async (request, context) => {
     const selected = TRACKS.find(item => item.key === url.searchParams.get("track"));
     if (!selected) return privateResponse("Invalid track", 400);
     const store = getStore({ name: "private-music", consistency: "strong" });
-    const parts = await Promise.all(CHUNK_HASHES[selected.key].map((_, index) => store.getMetadata(`wav-parts/${selected.key}/${index}`)));
+    const parts = await Promise.all(CHUNK_HASHES[selected.key].map((_, index) => store.getMetadata(`wav-parts/${uploadKey(selected)}/${index}`)));
     if (!parts.every(Boolean)) return privateResponse("Upload incomplete. Retry the file.", 409);
     await store.setJSON(`${selected.key}.ready`, { hash: selected.hash });
     return privateResponse("WAV uploaded successfully", 200, "text/plain");
